@@ -1,6 +1,7 @@
 <section id="home" class="hero">
     <div class="container">
-        <div class="hero-content">
+
+        <div class="hero-panel">
 
             <div class="hero-avatar">
 
@@ -36,10 +37,26 @@
                 PHP, database, dan teknologi web modern.
             </p>
 
-            <a href="#projects" class="button">
-                Lihat Project
-            </a>
+            <div class="hero-actions">
+
+                <a href="#projects" class="button">
+                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    Lihat Project
+                </a>
+
+                <a href="#contact" class="button button--ghost">
+                    <i class="fa-regular fa-paper-plane" aria-hidden="true"></i>
+                    Hubungi Saya
+                </a>
+
+            </div>
 
         </div>
+
+        <a href="#about" class="hero-scroll">
+            <span>Kenali lebih dekat</span>
+            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </a>
+
     </div>
 </section>

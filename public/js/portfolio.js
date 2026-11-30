@@ -1,11 +1,86 @@
-/* ========================================
-   PORTFOLIO INTERAKSI
-   - Menu mobile (hamburger)
-   - Penanda menu aktif sesuai section
-======================================== */
-
 (function () {
     'use strict';
+
+    /* ========================================
+       PORTFOLIO INTERAKSI
+       - Tema terang / gelap
+       - Menu mobile (hamburger)
+       - Penanda menu aktif sesuai section
+    ======================================== */
+
+    var root = document.documentElement;
+    var themeToggle = document.querySelector('[data-theme-toggle]');
+    var themeMeta = document.querySelector('meta[data-theme-color]');
+    var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+    var readStoredTheme = function () {
+        try {
+            var stored = localStorage.getItem('portfolio-theme');
+
+            return stored === 'light' || stored === 'dark' ? stored : null;
+        } catch (error) {
+            return null;
+        }
+    };
+
+    var setTheme = function (theme, persist) {
+        var isDark = theme === 'dark';
+
+        root.setAttribute('data-theme', theme);
+        root.style.colorScheme = theme;
+
+        if (themeMeta) {
+            themeMeta.setAttribute('content', isDark ? '#041a29' : '#e0f2fe');
+        }
+
+        if (themeToggle) {
+            themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+            themeToggle.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+            themeToggle.setAttribute('title', isDark ? 'Mode terang' : 'Mode gelap');
+        }
+
+        if (persist) {
+            try {
+                localStorage.setItem('portfolio-theme', theme);
+            } catch (error) {
+                /* Penyimpanan tidak tersedia: tema tetap berlaku untuk sesi ini. */
+            }
+        }
+    };
+
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light', false);
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', function () {
+            setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark', true);
+        });
+    }
+
+    var onSystemThemeChange = function (event) {
+        if (readStoredTheme()) {
+            return;
+        }
+
+        setTheme(event.matches ? 'dark' : 'light', false);
+    };
+
+    if (typeof systemTheme.addEventListener === 'function') {
+        systemTheme.addEventListener('change', onSystemThemeChange);
+    } else if (typeof systemTheme.addListener === 'function') {
+        systemTheme.addListener(onSystemThemeChange);
+    }
+
+    var navbar = document.querySelector('.navbar');
+
+    if (navbar) {
+        var updateNavbar = function () {
+            navbar.classList.toggle('is-scrolled', window.scrollY > 8);
+        };
+
+        updateNavbar();
+
+        window.addEventListener('scroll', updateNavbar, { passive: true });
+    }
 
     var toggle = document.querySelector('.navbar__toggle');
     var links = document.getElementById('navbar-links');

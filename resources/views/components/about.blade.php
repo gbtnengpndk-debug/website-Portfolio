@@ -28,18 +28,36 @@
             <div class="about-info">
 
                 <div class="info-item">
-                    <span>Fokus</span>
-                    <strong>Web Development</strong>
+                    <span class="info-icon" aria-hidden="true">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </span>
+
+                    <div>
+                        <span>Fokus</span>
+                        <strong>Web Development</strong>
+                    </div>
                 </div>
 
                 <div class="info-item">
-                    <span>Framework</span>
-                    <strong>Laravel</strong>
+                    <span class="info-icon" aria-hidden="true">
+                        <i class="fa-solid fa-code"></i>
+                    </span>
+
+                    <div>
+                        <span>Framework</span>
+                        <strong>Laravel</strong>
+                    </div>
                 </div>
 
                 <div class="info-item">
-                    <span>Database</span>
-                    <strong>PostgreSQL</strong>
+                    <span class="info-icon" aria-hidden="true">
+                        <i class="fa-solid fa-database"></i>
+                    </span>
+
+                    <div>
+                        <span>Database</span>
+                        <strong>PostgreSQL</strong>
+                    </div>
                 </div>
 
             </div>

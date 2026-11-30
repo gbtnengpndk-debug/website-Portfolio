@@ -1,4 +1,3 @@
-
 <section id="projects" class="section projects">
     <div class="container">
 
@@ -49,6 +48,7 @@
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
+                                    <i class="fa-brands fa-github" aria-hidden="true"></i>
                                     GitHub
                                 </a>
                             @endif
@@ -59,6 +59,7 @@
                                     target="_blank"
                                     rel="noopener noreferrer"
                                 >
+                                    <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
                                     Live Demo
                                 </a>
                             @endif
@@ -71,7 +72,7 @@
 
             @empty
 
-                <p>Belum ada project.</p>
+                <p class="projects-empty">Belum ada project.</p>
 
             @endforelse
 
