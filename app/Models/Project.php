@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -46,7 +46,7 @@ class Project extends Model
      */
     public static function storeImage(UploadedFile $file): string
     {
-        $filename = Str::uuid() . '.' . $file->extension();
+        $filename = Str::uuid().'.'.$file->extension();
 
         // Kondisi 1: Supabase Storage
         if (static::usesCloudStorage()) {
@@ -58,7 +58,7 @@ class Project extends Model
                 'public'
             );
 
-            if (!$path) {
+            if (! $path) {
                 throw ValidationException::withMessages([
                     'image' => 'Gagal upload gambar ke Supabase Storage. Periksa konfigurasi AWS_* / Supabase.',
                 ]);
@@ -70,7 +70,7 @@ class Project extends Model
         // Kondisi 2: penyimpanan lokal di public/uploads/projects
         $file->move(public_path(static::LOCAL_IMAGE_DIR), $filename);
 
-        return static::LOCAL_IMAGE_DIR . '/' . $filename;
+        return static::LOCAL_IMAGE_DIR.'/'.$filename;
     }
 
     /**
@@ -78,12 +78,12 @@ class Project extends Model
      */
     public static function deleteImage(?string $image): void
     {
-        if (!$image) {
+        if (! $image) {
             return;
         }
 
         // Gambar yang berada di public/uploads/projects
-        if (str_starts_with($image, static::LOCAL_IMAGE_DIR . '/')) {
+        if (str_starts_with($image, static::LOCAL_IMAGE_DIR.'/')) {
 
             $path = public_path($image);
 
@@ -104,12 +104,12 @@ class Project extends Model
             get: function ($value, array $attributes) {
                 $image = $attributes['image'] ?? null;
 
-                if (!$image) {
+                if (! $image) {
                     return null;
                 }
 
                 // Gambar lokal di public/uploads/projects
-                if (str_starts_with($image, static::LOCAL_IMAGE_DIR . '/')) {
+                if (str_starts_with($image, static::LOCAL_IMAGE_DIR.'/')) {
                     return asset($image);
                 }
 
@@ -117,11 +117,11 @@ class Project extends Model
                 $base = config('filesystems.disks.s3.public_url')
                     ?: config('filesystems.disks.s3.url');
 
-                if (!$base) {
+                if (! $base) {
                     return null;
                 }
 
-                return rtrim($base, '/') . '/' . ltrim($image, '/');
+                return rtrim($base, '/').'/'.ltrim($image, '/');
             },
         );
     }

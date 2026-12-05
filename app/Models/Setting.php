@@ -67,7 +67,7 @@ class Setting extends Model
         }
 
         // Foto lokal di public/uploads/profile
-        if (str_starts_with($photo, static::PROFILE_PHOTO_DIR . '/')) {
+        if (str_starts_with($photo, static::PROFILE_PHOTO_DIR.'/')) {
 
             $path = public_path($photo);
 
@@ -75,7 +75,7 @@ class Setting extends Model
                 return null;
             }
 
-            return asset($photo) . '?v=' . filemtime($path);
+            return asset($photo).'?v='.filemtime($path);
         }
 
         // Foto dari Supabase Storage
@@ -86,7 +86,7 @@ class Setting extends Model
             return asset($photo);
         }
 
-        return rtrim($base, '/') . '/' . ltrim($photo, '/');
+        return rtrim($base, '/').'/'.ltrim($photo, '/');
     }
 
     /**
@@ -94,7 +94,7 @@ class Setting extends Model
      */
     public static function storeProfilePhoto(UploadedFile $file): string
     {
-        $filename = Str::uuid() . '.' . $file->extension();
+        $filename = Str::uuid().'.'.$file->extension();
 
         // Supabase Storage jika kredensialnya tersedia
         if (Project::usesCloudStorage()) {
@@ -118,7 +118,7 @@ class Setting extends Model
         // Penyimpanan lokal di public/uploads/profile
         $file->move(public_path(static::PROFILE_PHOTO_DIR), $filename);
 
-        return static::PROFILE_PHOTO_DIR . '/' . $filename;
+        return static::PROFILE_PHOTO_DIR.'/'.$filename;
     }
 
     /**
@@ -130,7 +130,7 @@ class Setting extends Model
             return;
         }
 
-        if (str_starts_with($photo, static::PROFILE_PHOTO_DIR . '/')) {
+        if (str_starts_with($photo, static::PROFILE_PHOTO_DIR.'/')) {
 
             $path = public_path($photo);
 

@@ -27,7 +27,7 @@
 
     @if ($contactMessage->subject)
         <p>
-            <strong>Subject:</strong><br>
+            <strong>Subjek:</strong><br>
             {{ $contactMessage->subject }}
         </p>
     @endif

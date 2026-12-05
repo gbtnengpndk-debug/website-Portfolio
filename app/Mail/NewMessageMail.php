@@ -15,13 +15,12 @@ class NewMessageMail extends Mailable
 
     public function __construct(
         public Message $contactMessage
-    ) {
-    }
+    ) {}
 
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Pesan Baru dari Portfolio - ' . $this->contactMessage->name,
+            subject: 'Pesan Baru dari Portfolio - '.$this->contactMessage->name,
         );
     }
 

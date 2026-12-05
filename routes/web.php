@@ -1,14 +1,14 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MessageController as AdminMessageController;
+use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
+use App\Http\Controllers\Admin\ProjectController;
+use App\Http\Controllers\Admin\SkillController;
+use App\Http\Controllers\MessageController;
+use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PortfolioController;
-use App\Http\Controllers\MessageController;
-use App\Http\Controllers\Admin\MessageController as AdminMessageController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\Admin\ProjectController;
-use App\Http\Controllers\Admin\ProfileController as AdminProfileController;
-use App\Http\Controllers\Admin\SkillController;
 
 Route::get('/', [PortfolioController::class, 'index'])->name('portofolio');
 
@@ -36,10 +36,10 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/admin/messages', [AdminMessageController::class, 'index'])
         ->name('admin.messages.index');
 
-  Route::patch(
-    '/admin/messages/{message}/read',
-    [AdminMessageController::class, 'markAsRead']
-)->name('admin.messages.read');
+    Route::patch(
+        '/admin/messages/{message}/read',
+        [AdminMessageController::class, 'markAsRead']
+    )->name('admin.messages.read');
 
     Route::delete('/admin/messages/{message}', [AdminMessageController::class, 'destroy'])
         ->name('admin.messages.destroy');

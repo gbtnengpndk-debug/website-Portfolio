@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -12,6 +12,35 @@
     <title>
         @yield('title', 'Admin')
     </title>
+
+    <meta name="theme-color" content="#e0f2fe" data-theme-color>
+
+    <script>
+        (function () {
+            var theme = 'light';
+
+            try {
+                var stored = localStorage.getItem('portfolio-theme');
+
+                if (stored === 'light' || stored === 'dark') {
+                    theme = stored;
+                } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                    theme = 'dark';
+                }
+            } catch (error) {
+                theme = 'light';
+            }
+
+            document.documentElement.setAttribute('data-theme', theme);
+            document.documentElement.style.colorScheme = theme;
+
+            var meta = document.querySelector('meta[data-theme-color]');
+
+            if (meta) {
+                meta.setAttribute('content', theme === 'dark' ? '#041a29' : '#e0f2fe');
+            }
+        })();
+    </script>
 
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 </head>
@@ -67,6 +96,17 @@
         Portfolio
     </a>
 
+    <button
+        type="button"
+        class="admin-theme-toggle"
+        data-theme-toggle
+        aria-pressed="false"
+        aria-label="Aktifkan mode gelap"
+        title="Mode gelap"
+    >
+        Tema
+    </button>
+
     <form
         method="POST"
         action="{{ route('logout') }}"
@@ -88,6 +128,8 @@
     <main>
         @yield('content')
     </main>
+
+    <script src="{{ asset('js/portfolio.js') }}" defer></script>
 
 </body>
 

@@ -76,14 +76,14 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="subject">Telepon</label>
+                        <label for="subject">Subject</label>
 
                         <input
                             type="text"
                             id="subject"
                             name="subject"
                             value="{{ old('subject') }}"
-                            placeholder="Nomor Telepon"
+                            placeholder="Topik pesan"
                             maxlength="255"
                         >
                     </div>

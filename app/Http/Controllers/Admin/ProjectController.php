@@ -59,10 +59,10 @@ class ProjectController extends Controller
      * Display the specified resource.
      */
     public function show(Project $project)
-{
-    return redirect()
-        ->route('admin.projects.index');
-}
+    {
+        return redirect()
+            ->route('admin.projects.index');
+    }
 
     /**
      * Show the form for editing the specified resource.
@@ -76,57 +76,58 @@ class ProjectController extends Controller
      * Update the specified resource in storage.
      */
     public function update(Request $request, Project $project)
-{
-    $validated = $request->validate([
-        'title' => ['required', 'string', 'max:255'],
-        'slug' => [
-            'required',
-            'string',
-            'max:255',
-            'unique:projects,slug,' . $project->id,
-        ],
-        'description' => ['required', 'string'],
-        'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
-        'github_url' => ['nullable', 'url', 'max:255'],
-        'demo_url' => ['nullable', 'url', 'max:255'],
-        'featured' => ['nullable', 'boolean'],
-    ]);
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'slug' => [
+                'required',
+                'string',
+                'max:255',
+                'unique:projects,slug,'.$project->id,
+            ],
+            'description' => ['required', 'string'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'github_url' => ['nullable', 'url', 'max:255'],
+            'demo_url' => ['nullable', 'url', 'max:255'],
+            'featured' => ['nullable', 'boolean'],
+        ]);
 
-    if ($request->hasFile('image')) {
+        if ($request->hasFile('image')) {
 
-        // Simpan gambar lama
-        $oldImage = $project->image;
+            // Simpan gambar lama
+            $oldImage = $project->image;
 
-        // Upload gambar baru (Supabase jika terkonfigurasi, selain itu lokal)
-        $validated['image'] = Project::storeImage($request->file('image'));
+            // Upload gambar baru (Supabase jika terkonfigurasi, selain itu lokal)
+            $validated['image'] = Project::storeImage($request->file('image'));
 
-        // Hapus gambar lama setelah gambar baru berhasil disimpan
-        Project::deleteImage($oldImage);
+            // Hapus gambar lama setelah gambar baru berhasil disimpan
+            Project::deleteImage($oldImage);
+        }
+
+        $validated['featured'] = $request->boolean('featured');
+
+        // Update database
+        $project->update($validated);
+
+        // Kembali ke halaman daftar project
+        return redirect()
+            ->route('admin.projects.index')
+            ->with('success', 'Project berhasil diperbarui.');
     }
 
-    $validated['featured'] = $request->boolean('featured');
-
-    // Update database
-    $project->update($validated);
-
-    // Kembali ke halaman daftar project
-    return redirect()
-        ->route('admin.projects.index')
-        ->with('success', 'Project berhasil diperbarui.');
-}
     /**
      * Remove the specified resource from storage.
      */
     public function destroy(Project $project)
-{
-    // Hapus gambar jika ada (lokal maupun Supabase)
-    Project::deleteImage($project->image);
+    {
+        // Hapus gambar jika ada (lokal maupun Supabase)
+        Project::deleteImage($project->image);
 
-    // Hapus project dari database
-    $project->delete();
+        // Hapus project dari database
+        $project->delete();
 
-    return redirect()
-        ->route('admin.projects.index')
-        ->with('success', 'Project berhasil dihapus.');
-}
+        return redirect()
+            ->route('admin.projects.index')
+            ->with('success', 'Project berhasil dihapus.');
+    }
 }
