@@ -71,11 +71,9 @@ class Setting extends Model
 
             $path = public_path($photo);
 
-            if (! is_file($path)) {
-                return null;
+            if (is_file($path)) {
+                return asset($photo).'?v='.filemtime($path);
             }
-
-            return asset($photo).'?v='.filemtime($path);
         }
 
         // Foto dari Supabase Storage
@@ -136,9 +134,9 @@ class Setting extends Model
 
             if (is_file($path)) {
                 @unlink($path);
-            }
 
-            return;
+                return;
+            }
         }
 
         Storage::disk('s3')->delete($photo);
